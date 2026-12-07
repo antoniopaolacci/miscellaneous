@@ -142,7 +142,7 @@ Una delle impostazioni che consentono di risparmiare tempo e risorse computazion
 Tenere premuto Alt e digita 126 sul tastierino numerico
 ```
 
-## Openshift, come chiedere la definizione (spiegazione) di un oggetto Kubernetes Vanilla oppure Custom Openshift 
+## Openshift, come chiedere la definizione (spiegazione) di una risorsa Kubernetes Vanilla oppure Custom Openshift 
 
 ```
 oc explain Pod
@@ -154,4 +154,13 @@ oc explain Service
 oc explain BuildConfig
 ...
 
+## Openshift, come esportare su file (generando il manifest yaml) di una risorsa installata all'interno del cluster
+
+```
+oc get deployment/mysql-db -o yaml
+
+Viene effettuato l'output su console del manifest yaml della risorsa, dello status etcd, degli identificativi e marche temporali.  
+Per esportare il manifesto YAML "pulito" di una risorsa su OpenShift/Kubernetes senza lo status (e senza i metadati generati automaticamente dal cluster come uid, resourceVersion, creationTimestamp e managedFields)
+
+oc get deployment/mysql-db -o yaml | yq 'del(.status, .metadata.uid, .metadata.resourceVersion, .metadata.creationTimestamp, .metadata.managedFields)'
 ```
