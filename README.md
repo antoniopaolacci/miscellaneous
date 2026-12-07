@@ -142,7 +142,7 @@ Una delle impostazioni che consentono di risparmiare tempo e risorse computazion
 Tenere premuto Alt e digita 126 sul tastierino numerico
 ```
 
-## Openshift, come chiedere la definizione (spiegazione) di una risorsa Kubernetes Vanilla oppure Custom Openshift 
+## Openshift, come chiedere la definizione (spiegazione) di una risorsa Kubernetes Vanilla oppure una custom resources di Openshift 
 
 ```
 oc explain Pod
@@ -152,7 +152,7 @@ Pod is a collection of containers that can run on a host. This resource is
 
 oc explain Service
 oc explain BuildConfig
-...
+```
 
 ## Openshift, come esportare su file (generando il manifest yaml) di una risorsa installata all'interno del cluster
 
