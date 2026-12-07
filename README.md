@@ -164,3 +164,12 @@ Per esportare il manifesto YAML "pulito" di una risorsa su OpenShift/Kubernetes 
 
 oc get deployment/mysql-db -o yaml | yq 'del(.status, .metadata.uid, .metadata.resourceVersion, .metadata.creationTimestamp, .metadata.managedFields)'
 ```
+
+## Openshift, get the project events to find the issue.
+
+```
+oc get events \
+--sort-by=metadata.creationTimestamp --field-selector type=Warning
+
+100s        Warning   FailedCreate   replicaset/expense-5c478d5b9f   Error creating: pods "expense-5c478d5b9f-7ck84" is forbidden: exceeded quota: deployments-health, requested: requests.memory=200Mi, used: requests.memory=400Mi, limited: requests.memory=570Mi
+```
