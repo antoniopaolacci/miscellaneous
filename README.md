@@ -1,6 +1,54 @@
 # miscellaneous
 Miscellaneous (things, junk): refers to a varied collection of unrelated, often low-value items that don't fit into a specific category.
 
+
+## CURL
+```
+curl -s -i expense-deployments-health.apps.lab.example.com/expenses
+
+-s hides the progress bar so the output stays clean (--silent)
+-i full HTTP response headers along with the status code and then body  (--include)
+```
+
+```
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 368
+set-cookie: 561c87af96abd298f3de66b55aacf43c=6edbcf95e0ae1bf753cd62ae19f2d46d; path=/; HttpOnly
+
+[{"uuid":"ae709136-2465-4315-ba67-d9e3024e15a0","name":"OpenShift for Developers, Second Edition","creationDate":"2026-12-09T14:37:27.558201825","paymentMethod":"DEBIT_CARD","amount":15.00},{"uuid":"49b1d07b-4abd-4a67-bb87-558c69d0d3ff","name":"Quarkus for Spring Developers","creationDate":"2026-12-09T14:37:27.557587598","paymentMethod":"DEBIT_CARD","amount":10.00}]
+```
+
+```
+curl -s -w "%{stderr}HTTP Status: %{http_code}\n" expense-deployments-health.apps.lab.example.com/expenses | jq
+
+-s hides the progress bar
+-w "\nHTTP Status: %{http_code}\n" print the HTTP status code (500, 200, 404, ...) on a new line
+
+jq reads and beautify the valid JSON
+
+```
+
+```
+HTTP Status: 200
+[
+  {
+    "uuid": "ae709136-2465-4315-ba67-d9e3024e15a0",
+    "name": "OpenShift for Developers, Second Edition",
+    "creationDate": "2026-12-09T14:37:27.558201825",
+    "paymentMethod": "DEBIT_CARD",
+    "amount": 15.00
+  },
+  {
+    "uuid": "49b1d07b-4abd-4a67-bb87-558c69d0d3ff",
+    "name": "Quarkus for Spring Developers",
+    "creationDate": "2026-12-09T14:37:27.557587598",
+    "paymentMethod": "DEBIT_CARD",
+    "amount": 10.00
+  }
+]
+```
+
 ---
 
 ## Identify Which Process Is Blocking a File in Windows Using Process Explorer
